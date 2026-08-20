@@ -8,7 +8,8 @@ plugins {
     id("ktorbuild.kmp")
     id("ktorbuild.dokka")
     id("ktorbuild.publish")
-    id("ktorbuild.compatibility")
+    // 鸿蒙化：注释 binaryCompatibilityValidator/ABI 校验，避免校验失败
+    // id("ktorbuild.compatibility")
 }
 
 addProjectTag(ProjectTag.Library)

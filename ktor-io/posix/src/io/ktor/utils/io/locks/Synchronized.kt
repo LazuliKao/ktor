@@ -7,8 +7,6 @@ package io.ktor.utils.io.locks
 import io.ktor.io.interop.mutex.*
 import io.ktor.utils.io.*
 import kotlinx.cinterop.*
-import platform.posix.pthread_self
-import platform.posix.pthread_t
 import kotlin.concurrent.AtomicNativePtr
 import kotlin.concurrent.AtomicReference
 import kotlin.native.internal.NativePtr
@@ -37,7 +35,7 @@ public actual open class SynchronizedObject {
      * [Report a problem](https://ktor.io/feedback/?fqname=io.ktor.utils.io.locks.SynchronizedObject.lock)
      */
     public fun lock() {
-        val currentThreadId = pthread_self()!!
+        val currentThreadId = ktor_thread_id()
         while (true) {
             val state = lock.value
             when (state.status) {
@@ -120,7 +118,7 @@ public actual open class SynchronizedObject {
      * @return true if the lock was acquired, false otherwise.
      */
     public fun tryLock(): Boolean {
-        val currentThreadId = pthread_self()
+        val currentThreadId = ktor_thread_id()
         while (true) {
             val state = lock.value
             if (state.status == Status.UNLOCKED) {
@@ -154,7 +152,7 @@ public actual open class SynchronizedObject {
      * [Report a problem](https://ktor.io/feedback/?fqname=io.ktor.utils.io.locks.SynchronizedObject.unlock)
      */
     public fun unlock() {
-        val currentThreadId = pthread_self()
+        val currentThreadId = ktor_thread_id()
         while (true) {
             val state = lock.value
             @Suppress("ktlint:standard:max-line-length")
@@ -207,7 +205,7 @@ public actual open class SynchronizedObject {
         }
     }
 
-    private fun tryLockAfterResume(threadId: pthread_t) {
+    private fun tryLockAfterResume(threadId: ULong) {
         while (true) {
             val state = lock.value
             val newState = if (state.waiters == 0) {
@@ -230,7 +228,7 @@ public actual open class SynchronizedObject {
         public val status: Status,
         public val nestedLocks: Int,
         public val waiters: Int,
-        public val ownerThreadId: pthread_t? = null,
+        public val ownerThreadId: ULong? = null,
         public val mutex: CPointer<ktor_mutex_node_t>? = null
     )
 

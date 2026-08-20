@@ -1,0 +1,9 @@
+package = libcurl
+headers = curl/curl.h
+headerFilter = curl/*
+
+# Match Linux static link order: libcurl depends on OpenSSL TLS (libssl) and crypto (libcrypto).
+# Linking only libcrypto.a omits SSL_* symbols from libssl and can cause SIGSEGV in ossl_connect_* at runtime.
+staticLibraries = libcurl.a libssl.a libcrypto.a
+linkerOpts = -lz
+libraryPaths = desktop/interop/lib/ohosArm64

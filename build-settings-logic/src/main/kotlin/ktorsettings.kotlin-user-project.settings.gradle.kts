@@ -90,44 +90,8 @@ dependencyResolutionManagement {
     }
 }
 
-gradle.afterProject {
-    if (extensions.findByName("kotlin") == null) return@afterProject
+// Kotlin User Project afterProject hook disabled for standard KBA build
 
-    extensions.configure<HasConfigurableKotlinCompilerOptions<*>>("kotlin") {
-        compilerOptions {
-            kotlinLanguageVersion?.let { version ->
-                languageVersion = version
-                log("$path : Set Kotlin LV $version")
-            }
-
-            kotlinApiVersion?.let { version ->
-                apiVersion = version
-                log("$path : Set Kotlin APIV $version")
-            }
-
-            // Unconditionally disable the -Werror option
-            allWarningsAsErrors = false
-
-            val argsToAdd = listOf(
-                // Output reported warnings even in the presence of reported errors
-                "-Xreport-all-warnings",
-                // Output kotlin.git-searchable names of reported diagnostics
-                "-Xrender-internal-diagnostic-names",
-            ) + kotlinAdditionalCliOptions
-
-            freeCompilerArgs.addAll(argsToAdd)
-            log("$path : Added ${argsToAdd.joinToString(" ")}")
-        }
-    }
-
-    if (buildSnapshotTrain) {
-        if (name == "ktor-client") {
-            logger.lifecycle("Manifest of kotlin-compiler-embeddable.jar")
-            printManifest()
-        }
-        filterTests()
-    }
-}
 
 private fun VersionCatalogBuilder.overrideKotlinxVersions() {
     fun overrideVersion(name: String) {

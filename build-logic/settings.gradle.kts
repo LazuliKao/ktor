@@ -5,7 +5,11 @@
 pluginManagement {
     // Add repositories required for build-settings-logic
     repositories {
+        mavenLocal()
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
         gradlePluginPortal()
+        mavenCentral()
 
         // Should be in sync with ktorsettings.kotlin-user-project
         val kotlinRepoUrl = providers.gradleProperty("kotlin_repo_url").orNull
@@ -23,7 +27,11 @@ dependencyResolutionManagement {
     // Additional repositories for build-logic
     @Suppress("UnstableApiUsage")
     repositories {
+        mavenLocal()
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 

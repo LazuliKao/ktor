@@ -112,6 +112,10 @@ private class KotlinHierarchyTrackerImpl(
     }
     //endregion
 
+    override fun withOhos() {
+        withOhosArm64()
+    }
+
     //region Targets
     override fun withJs() = addTarget("js")
     override fun withJvm() = addTarget("jvm")
@@ -120,30 +124,40 @@ private class KotlinHierarchyTrackerImpl(
     override fun withWasm() = withWasmJs()
     override fun withWasmJs() = addTarget("wasmJs")
     override fun withWasmWasi() = addTarget("wasmWasi")
+    override fun withWasm32() = addTarget("wasm32")
+    override fun withAndroid() = addTarget("android")
     override fun withAndroidTarget() = addTarget("android")
     override fun withAndroidNativeX64() = addTarget("androidNativeX64")
     override fun withAndroidNativeX86() = addTarget("androidNativeX86")
     override fun withAndroidNativeArm32() = addTarget("androidNativeArm32")
     override fun withAndroidNativeArm64() = addTarget("androidNativeArm64")
 
+    override fun withIosArm32() = addTarget("iosArm32")
     override fun withIosArm64() = addTarget("iosArm64")
     override fun withIosX64() = addTarget("iosX64")
     override fun withIosSimulatorArm64() = addTarget("iosSimulatorArm64")
     override fun withWatchosArm32() = addTarget("watchosArm32")
     override fun withWatchosArm64() = addTarget("watchosArm64")
     override fun withWatchosX64() = addTarget("watchosX64")
+    override fun withWatchosX86() = addTarget("watchosX86")
     override fun withWatchosSimulatorArm64() = addTarget("watchosSimulatorArm64")
     override fun withWatchosDeviceArm64() = addTarget("watchosDeviceArm64")
     override fun withTvosArm64() = addTarget("tvosArm64")
     override fun withTvosX64() = addTarget("tvosX64")
     override fun withTvosSimulatorArm64() = addTarget("tvosSimulatorArm64")
 
+    override fun withLinuxArm32Hfp() = addTarget("linuxArm32Hfp")
     override fun withLinuxArm64() = addTarget("linuxArm64")
     override fun withLinuxX64() = addTarget("linuxX64")
+    override fun withLinuxMips32() = addTarget("linuxMips32")
+    override fun withLinuxMipsel32() = addTarget("linuxMipsel32")
     override fun withMacosArm64() = addTarget("macosArm64")
     override fun withMacosX64() = addTarget("macosX64")
     override fun withMingwX64() = addTarget("mingwX64")
+    override fun withMingwX86() = addTarget("mingwX86")
     //endregion
+    override fun withOhosArm64() = addTarget("ohosArm64")
+    fun withOhosX64() = addTarget("ohosX64")
 
     override fun addTarget(name: String) {
         if (groupName == null) return

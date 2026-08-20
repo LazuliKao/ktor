@@ -4,8 +4,11 @@
 
 pluginManagement {
     repositories {
-        maven("https://cache-redirector.jetbrains.com/plugins.gradle.org/m2")
+        mavenLocal()
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
         gradlePluginPortal()
+        mavenCentral()
         
         // Consistent with dependencyResolutionManagement
         val kotlinRepoUrl = providers.gradleProperty("kotlin_repo_url").orNull
@@ -13,10 +16,7 @@ pluginManagement {
     }
 }
 
-plugins {
-    // Keep it in sync with libs.versions.toml
-    id("com.gradle.develocity") version "4.3.2"
-}
+
 
 @Suppress("UnstableApiUsage")
 dependencyResolutionManagement {
@@ -32,7 +32,11 @@ dependencyResolutionManagement {
     }
 
     repositories {
+        mavenLocal()
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
         gradlePluginPortal()
+        mavenCentral()
 
         // Should be in sync with ktorsettings.kotlin-user-project
         val kotlinRepoUrl = providers.gradleProperty("kotlin_repo_url").orNull
@@ -42,25 +46,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "build-settings-logic"
 
-// region Build Cache Settings
-develocity {
-    // Should be in sync with ktorbuild.develocity.settings.gradle.kts
-    server = "https://ge.jetbrains.com"
-}
+// Develocity disabled
 
-val isCIRun = providers.environmentVariable("TEAMCITY_VERSION").isPresent
-buildCache {
-    if (isCIRun) {
-        local {
-            isEnabled = false
-        }
-    }
-
-    remote(develocity.buildCache) {
-        isPush = isCIRun
-        isEnabled = true
-    }
-}
-// endregion
 
 include(":develocity-patched")

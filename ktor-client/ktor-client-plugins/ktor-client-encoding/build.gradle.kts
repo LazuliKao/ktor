@@ -10,7 +10,12 @@ plugins {
 kotlin {
     sourceSets {
         jvmTest.dependencies {
-            implementation(projects.ktorServerTestHost)
+            api(projects.ktorServerTestHost)
+        }
+
+        // OHOS 复用 nonDarwinPosix 的 ContentEncoding 实现
+        findByName("nonDarwinPosixMain")?.let { nonDarwinPosixMain ->
+            findByName("ohosArm64Main")?.dependsOn(nonDarwinPosixMain)
         }
     }
 }

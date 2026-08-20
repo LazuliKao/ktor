@@ -25,8 +25,7 @@ private const val BLOCKING_BRIDGE_PARALLELISM_PROPERTY_NAME = "io.ktor.blocking.
  * The parallelism can be configured with [BLOCKING_BRIDGE_PARALLELISM_PROPERTY_NAME].
  */
 private val BlockingBridgeDispatcher = Dispatchers.IO.limitedParallelism(
-    parallelism = System.getProperty(BLOCKING_BRIDGE_PARALLELISM_PROPERTY_NAME)?.toIntOrNull() ?: 64,
-    name = "ktor-blocking-bridge",
+    System.getProperty(BLOCKING_BRIDGE_PARALLELISM_PROPERTY_NAME)?.toIntOrNull() ?: 64
 )
 
 /**

@@ -1,8 +1,15 @@
 package=io.ktor.io.interop.mutex
 ---
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
+
+// 线程 ID 获取函数，用于替代 platform.posix.pthread_self（OHOS 等目标可能无 platform.posix 绑定）
+// 使用 uint64_t 保证各平台返回类型一致，避免 OPT_IN_USAGE_ERROR（不同位宽）
+uint64_t ktor_thread_id(void) {
+    return (uint64_t)(uintptr_t)(void *)pthread_self();
+}
 
 typedef struct ktor_lock_support {
     volatile int locked;

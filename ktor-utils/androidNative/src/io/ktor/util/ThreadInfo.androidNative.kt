@@ -5,9 +5,11 @@
 package io.ktor.util
 
 import kotlinx.cinterop.*
-import platform.posix.*
+import platform.posix.pthread_self
 
 @OptIn(UnsafeNumber::class)
-internal actual fun collectStack(thread: pthread_t): List<String> = emptyList()
+internal actual fun get_tid(): Long = pthread_self().toLong()
+
+internal actual fun collectStack(thread: Long): List<String> = emptyList()
 
 internal actual fun setSignalHandler() = Unit

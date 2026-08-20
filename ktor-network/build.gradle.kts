@@ -22,11 +22,17 @@ kotlin {
         }
 
         commonTest.dependencies {
-            implementation(projects.ktorTestBase)
+            api(projects.ktorTestDispatcher)
         }
 
         jvmTest.dependencies {
+            implementation(projects.ktorTestBase)
             implementation(libs.mockk)
+        }
+
+        // OHOS 复用 Linux 的 Socket 实现
+        findByName("ohosArm64Main")?.apply {
+            kotlin.srcDirs("linux/src")
         }
     }
 }

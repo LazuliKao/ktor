@@ -1,102 +1,89 @@
 [versions]
 
-kotlin = "2.3.21"
-android-gradlePlugin = "9.2.1"
+kotlin = "2.0.21-KBA-013"
+android-gradlePlugin = "8.13.0"
 androidx-test = "1.7.0"
-kotlinx-html = "0.12.0"
-kotlinx-datetime = "0.6.2"
-kotlinx-io = "0.9.0"
-coroutines = "1.11.0"
-atomicfu = "0.32.1"
-serialization = "1.11.0"
-dokka = "2.2.0"
-kover = "0.9.8"
-kotlinter = "5.5.0"
+kotlinx-html = "0.11.0"
+kotlinx-datetime = "0.6.5-KBA-001"
+kotlinx-io = "0.9.0-KBA"
+coroutines = "1.8.0-KBA-001"
+atomicfu = "0.23.2-KBA-001"
+serialization = "1.7.1-KBA-003"
+dokka = "1.9.20"
+kover = "0.8.2"
+kotlinter = "5.2.0"
 kotlinx-browser = "0.5.0"
 
-netty = "4.2.15.Final"
-netty-tcnative = "2.0.79.Final"
+
+netty = "4.2.7.Final"
+netty-tcnative = "2.0.74.Final"
 
 jetty = "9.4.58.v20250814"
-jetty-jakarta = "12.0.35"
+jetty-jakarta = "12.0.29"
 jetty-alpn-api = "1.1.3.v20160715"
 jetty-alpn-openjdk8 = "9.4.58.v20250814"
 
-tomcat = "9.0.118"
-tomcat-jakarta = "10.1.55"
+tomcat = "9.0.111"
+tomcat-jakarta = "10.1.48"
 
 stream-webrtc-android = "1.3.10"
 
 apache = "4.1.5"
 apache5 = "5.5.1"
 apacheds = "2.0.0.AM27"
-okhttp = "5.3.2"
-okio = "3.17.0"
+okhttp = "5.2.1"
+okio = "3.16.4-1.0.0"
 
 json-simple = "1.1.1"
-gson = "2.14.0"
+gson = "2.13.2"
+jackson = "2.20.0"
+jackson-annotations = "2.20"
 
-jackson = "2.21.3"
-jackson3 = "3.1.3"
-jackson-annotations = "2.21"
+junit = "5.14.0"
+slf4j = "2.0.17"
+logback = "1.5.20"
 
-junit = "5.14.4"
-slf4j = "2.0.18"
-logback = "1.5.34"
+dropwizard = "4.2.37"
+micrometer = "1.15.5"
 
-dropwizard = "4.2.39"
-micrometer = "1.16.5"
+jansi = "2.4.2"
+typesafe = "1.4.5"
 
-jansi = "2.4.3"
-typesafe = "1.4.9"
+mockk = "1.14.6"
 
-mockk = "1.14.11"
+java-jwt = "4.5.0"
 
-java-jwt = "4.5.2"
-
-jwks-rsa = "0.24.1"
+jwks-rsa = "0.23.0"
 mustache = "0.9.14"
 freemarker = "2.3.34"
-pebble = "4.1.2"
+pebble = "3.2.4"
 velocity = "2.4.1"
 velocity-tools = "3.1"
 webjars-locator = "0.59"
 webjars-jquery = "3.7.1"
-thymeleaf = "3.1.5.RELEASE"
-jte = "3.2.4"
+thymeleaf = "3.1.3.RELEASE"
+jte = "3.2.1"
 
 javax-servlet = "4.0.1"
 jakarta-servlet = "5.0.0"
 
-xmlutil = "0.91.3"
+ws = "8.18.3"
+xmlutil = "0.91.2"
 yamlkt = "0.13.0"
 kaml = "0.79.0"
 
-swagger-codegen = "3.0.81"
-swagger-codegen-generators = "1.0.62"
-swagger-parser = "2.1.44"
+swagger-codegen = "3.0.75"
+swagger-codegen-generators = "1.0.59"
+swagger-parser = "2.1.35"
 
+puppeteer = "24.16.1"
 tomlj = "1.1.1"
 
-zstd-jni = "1.5.7-11"
-
 # Keep it in sync with build-settings-logic/settings.gradle.kts
-# TODO: Remove module 'develocity-patched' after updating Develocity plugin to 4.4+
-develocity = "4.3.2" # Should be compatible with our server: ge.jetbrains.com
-develocity-commonCustomUserData = "2.6.0"
+develocity = "4.0.3" # Should be compatible with our server: ge.jetbrains.com
+develocity-commonCustomUserData = "2.4.0"
 gradleDoctor = "0.12.1"
-mavenPublishing = "0.37.0"
-
-android-compileSdk = "36"
-android-minSdk = "28"
-ios-deploymentTarget = "13.0"
-ios-webrtc-sdk = "137.7151.04"
-
-# JS versions
-node = "22.22.2"
-yarn = "1.22.22"
-ws = "8.20.1"
-puppeteer = "25.0.4"
+mavenPublishing = "0.34.0"
 
 [libraries]
 
@@ -109,14 +96,7 @@ kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref =
 kotlin-serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
-kotlin-compiler = { module = "org.jetbrains.kotlin:kotlin-compiler", version.ref = "kotlin" }
-kotlin-compilerEmbeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
-kotlin-compilerTestFramework = { module = "org.jetbrains.kotlin:kotlin-compiler-internal-test-framework", version.ref = "kotlin" }
-kotlin-script-runtime = { module = "org.jetbrains.kotlin:kotlin-script-runtime", version.ref = "kotlin" }
-kotlin-annotations-jvm = { module = "org.jetbrains.kotlin:kotlin-annotations-jvm", version.ref = "kotlin" }
-kotlinx-serialization-compiler-embedded = { module = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable", version.ref = "kotlin" }
 
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu" }
 kotlinx-atomicfu-gradlePlugin = { module = "org.jetbrains.kotlinx:atomicfu-gradle-plugin", version.ref = "atomicfu" }
@@ -145,7 +125,6 @@ dokka-gradlePlugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", versi
 dokka-plugin-versioning = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 
 netty-handler = { module = "io.netty:netty-handler", version.ref = "netty" }
-netty-codec = { module = "io.netty:netty-codec", version.ref = "netty" }
 netty-codec-http2 = { module = "io.netty:netty-codec-http2", version.ref = "netty" }
 netty-transport-native-kqueue = { module = "io.netty:netty-transport-native-kqueue", version.ref = "netty" }
 netty-transport-native-epoll = { module = "io.netty:netty-transport-native-epoll", version.ref = "netty" }
@@ -191,11 +170,6 @@ gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 jackson-dataformat-smile = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-smile", version.ref = "jackson" }
-
-jackson3-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson3" }
-jackson3-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson3" }
-jackson3-dataformat-smile = { module = "tools.jackson.dataformat:jackson-dataformat-smile", version.ref = "jackson3" }
-
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson-annotations" }
 
 jansi = { module = "org.fusesource.jansi:jansi", version.ref = "jansi" }
@@ -252,12 +226,8 @@ kotlinter = { module = "org.jmailen.gradle:kotlinter-gradle", version.ref = "kot
 gradleDoctor = { module = "com.osacky.doctor:doctor-plugin", version.ref = "gradleDoctor" }
 mavenPublishing = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublishing" }
 
-zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstd-jni" }
-
 [plugins]
 
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 
 doctor = { id = "com.osacky.doctor", version.ref = "gradleDoctor" }
-
-buildconfig = { id = "com.github.gmazzo.buildconfig", version = "6.0.10" }

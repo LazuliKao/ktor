@@ -8,7 +8,12 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 pluginManagement {
     // Add repositories required for build-settings-logic
     repositories {
+        mavenLocal()
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
+        google()
         gradlePluginPortal()
+        mavenCentral()
 
         // Should be in sync with ktorsettings.kotlin-user-project
         val kotlinRepoUrl = providers.gradleProperty("kotlin_repo_url").orNull
@@ -21,14 +26,15 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
     id("ktorsettings")
-    id("ktorsettings.develocity")
+    // id("ktorsettings.develocity")
     id("ktorsettings.configuration-cache")
 }
 
 rootProject.name = "ktor"
 
 includeBuild("build-logic")
-includeBuild("ktor-test-server")
+// includeBuild("ktor-test-server")
+
 
 // Project declarations go here.
 // We use custom DSL instead of the default `include(":project:path")` function.
@@ -38,7 +44,7 @@ includeBuild("ktor-test-server")
 projects {
     server {
         +"ktor-server-core"
-        +"ktor-server-config-yaml"
+//        +"ktor-server-config-yaml"
         +"ktor-server-host-common"
         +"ktor-server-jetty" including {
             +"ktor-server-jetty-test-http2"
@@ -60,7 +66,6 @@ projects {
 
         nested("ktor-server-plugins") {
             +"ktor-server-auth"
-            +"ktor-server-auth-api-key"
             +"ktor-server-auth-jwt"
             +"ktor-server-auth-ldap"
             +"ktor-server-auto-head-response"
@@ -68,9 +73,7 @@ projects {
             +"ktor-server-caching-headers"
             +"ktor-server-call-id"
             +"ktor-server-call-logging"
-            +"ktor-server-compression" including {
-                +"ktor-server-compression-zstd"
-            }
+            +"ktor-server-compression"
             +"ktor-server-conditional-headers"
             +"ktor-server-content-negotiation"
             +"ktor-server-cors"
@@ -105,7 +108,6 @@ projects {
             +"ktor-server-velocity"
             +"ktor-server-webjars"
             +"ktor-server-websockets"
-            +"ktor-server-routing-openapi"
         }
     }
 
@@ -123,7 +125,7 @@ projects {
         +"ktor-client-java"
         +"ktor-client-jetty"
         +"ktor-client-jetty-jakarta"
-        +"ktor-client-js"
+//        +"ktor-client-js"
         +"ktor-client-mock"
         +"ktor-client-okhttp"
 
@@ -168,13 +170,12 @@ projects {
             +"ktor-serialization-kotlinx" including {
                 +"ktor-serialization-kotlinx-json"
                 +"ktor-serialization-kotlinx-cbor"
-                +"ktor-serialization-kotlinx-xml"
+//                +"ktor-serialization-kotlinx-xml"
                 +"ktor-serialization-kotlinx-protobuf"
                 +"ktor-serialization-kotlinx-tests"
             }
             +"ktor-serialization-gson"
             +"ktor-serialization-jackson"
-            +"ktor-serialization-jackson3"
             +"ktor-serialization-tests"
         }
         +"ktor-sse"
@@ -184,10 +185,6 @@ projects {
         +"ktor-websocket-serialization"
         +"ktor-websockets"
         +"ktor-test-base"
-        +"ktor-openapi-schema" including {
-            +"ktor-openapi-schema-reflect"
-        }
-        +"ktor-encoding-zstd"
     }
 
     +"ktor-network" including {
@@ -207,7 +204,6 @@ projects {
     +"ktor-java-modules-test"
     +"ktor-dokka"
     +"ktor-version-catalog"
-    +"ktor-compiler-plugin"
 }
 
 // region Project hierarchy DSL

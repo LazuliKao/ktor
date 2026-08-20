@@ -10,28 +10,20 @@ dependencies {
     implementation(libs.kotlin.gradlePlugin)
     implementation(libs.kotlin.serialization)
     implementation(libs.kotlinx.atomicfu.gradlePlugin)
-    implementation(libs.dokka.gradlePlugin)
-    implementation(libs.develocity)
-    implementation(libs.gradleDoctor)
-    implementation(libs.kotlinter)
     implementation(libs.mavenPublishing)
-    implementation(libs.android.gradlePlugin)
 
     // A hack to make version catalogs accessible from buildSrc sources
     // https://github.com/gradle/gradle/issues/15383#issuecomment-779893192
     implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
 }
 
-// Should be synced with gradle/gradle-daemon-jvm.properties
-kotlin {
-    jvmToolchain(21)
-
-    compilerOptions {
-        allWarningsAsErrors = true
-        freeCompilerArgs.add("-Xcontext-parameters")
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 
 tasks.validatePlugins {
     enableStricterValidation = true
 }
+

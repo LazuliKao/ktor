@@ -6,8 +6,6 @@ package io.ktor.util
 
 import io.ktor.util.collections.*
 import io.ktor.utils.io.*
-import kotlinx.cinterop.*
-import platform.posix.*
 import kotlin.experimental.*
 import kotlin.native.concurrent.*
 
@@ -16,10 +14,9 @@ import kotlin.native.concurrent.*
 private val init = setSignalHandler()
 
 @InternalAPI
-@OptIn(ExperimentalForeignApi::class)
 public object ThreadInfo {
     @OptIn(ObsoleteWorkersApi::class)
-    private val threads = ConcurrentMap<Worker, pthread_t>(initialCapacity = 32)
+    private val threads = ConcurrentMap<Worker, Long>(initialCapacity = 32)
 
     init {
         init
@@ -27,8 +24,7 @@ public object ThreadInfo {
 
     @OptIn(ObsoleteWorkersApi::class)
     public fun registerCurrentThread() {
-        @Suppress("UNNECESSARY_NOT_NULL_ASSERTION")
-        val thread = pthread_self()!!
+        val thread = get_tid()
         threads[Worker.current] = thread
     }
 
@@ -87,7 +83,8 @@ public class WorkerStacktrace(
     public val stacktrace: List<String>
 )
 
-@OptIn(ExperimentalForeignApi::class)
-internal expect fun collectStack(thread: pthread_t): List<String>
+internal expect fun get_tid(): Long
+
+internal expect fun collectStack(thread: Long): List<String>
 
 internal expect fun setSignalHandler()

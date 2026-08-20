@@ -13,13 +13,13 @@ import io.ktor.utils.io.*
 import io.ktor.utils.io.charsets.*
 import io.ktor.utils.io.core.*
 import kotlinx.io.Buffer
+import kotlinx.io.readString
+import kotlinx.io.writeString
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.io.decodeFromSource
-import kotlinx.serialization.json.io.encodeToSink
 
 @OptIn(ExperimentalSerializationApi::class, InternalSerializationApi::class, InternalAPI::class)
 public class ExperimentalJsonConverter(private val format: Json) : ContentConverter {
@@ -36,12 +36,9 @@ public class ExperimentalJsonConverter(private val format: Json) : ContentConver
         } catch (_: SerializationException) {
             guessSerializer(value, format.serializersModule)
         }
+        val text = format.encodeToString(serializer as KSerializer<Any?>, value)
         val buffer = Buffer().also {
-            format.encodeToSink(
-                serializer as KSerializer<Any?>,
-                value,
-                it
-            )
+            it.writeString(text)
         }
         return ChannelWriterContent(
             body = {
@@ -57,7 +54,8 @@ public class ExperimentalJsonConverter(private val format: Json) : ContentConver
         val serializer = format.serializersModule.serializerForTypeInfo(typeInfo)
         val contentPacket = content.readRemaining()
         return try {
-            format.decodeFromSource(serializer, contentPacket)
+            val text = contentPacket.readString()
+            format.decodeFromString(serializer, text)
         } catch (cause: Throwable) {
             throw JsonConvertException("Illegal input: ${cause.message}", cause)
         }

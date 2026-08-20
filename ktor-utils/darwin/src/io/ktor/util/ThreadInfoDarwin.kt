@@ -6,12 +6,15 @@ package io.ktor.util
 
 import kotlinx.cinterop.*
 import platform.darwin.*
-import platform.posix.*
+import platform.posix.pthread_self
 import threadUtils.*
 
 @OptIn(ExperimentalForeignApi::class)
-internal actual fun collectStack(thread: pthread_t): List<String> {
-    val size = collect_stack(thread)
+internal actual fun get_tid(): Long = pthread_self().toLong()
+
+@OptIn(ExperimentalForeignApi::class)
+internal actual fun collectStack(thread: Long): List<String> {
+    val size = collect_stack(thread.toCPointer())
     if (size < 0) throw IllegalArgumentException("Thread is stopped")
     val symbols = backtrace_symbols(callstack, size)!!
     return List(stack_size) { symbols[it]!!.toKString() }

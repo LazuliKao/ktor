@@ -14,7 +14,6 @@ kotlin {
         commonMain.dependencies {
             api(projects.ktorSerializationKotlinx)
             api(libs.kotlinx.serialization.json)
-            api(libs.kotlinx.serialization.json.io)
         }
         jvmTest.dependencies {
             implementation(projects.ktorClientContentNegotiationTests)

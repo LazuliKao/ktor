@@ -1,15 +1,14 @@
 /*
- * Copyright 2014-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2014-2025 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 package ktorbuild.internal.gradle
 
 import org.gradle.api.Project
 import org.gradle.api.file.ProjectLayout
-import org.gradle.api.provider.*
-import org.gradle.kotlin.dsl.of
+import org.gradle.initialization.Environment
 import java.io.File
-import java.util.*
+import javax.inject.Inject
 
 /**
  * A utility class providing access to project properties declared in `gradle.properties`
@@ -21,62 +20,39 @@ import java.util.*
  * TODO: Remove when the issue is fixed
  *   https://github.com/gradle/gradle/issues/23572
  */
-internal abstract class ProjectGradleProperties : ValueSource<Map<String, String>, ProjectGradleProperties.Parameters> {
+internal abstract class ProjectGradleProperties(
+    private val layout: ProjectLayout,
+    private val environment: Environment,
+    private val rootDir: File,
+) {
+
+    @Suppress("unused")
+    @Inject
+    constructor(
+        layout: ProjectLayout,
+        environment: Environment,
+        project: Project,
+    ) : this(layout, environment, project.rootDir)
 
     private val properties: Map<String, String> by lazy {
         val properties = mutableMapOf<String, String>()
-        parameters.projectDirectory.get()
-            .walkUpToRoot(parameters.rootDirectory.get())
+        layout.projectDirectory.asFile
+            .walkUpToRoot(rootDir)
             .map { it.resolve(Project.GRADLE_PROPERTIES) }
-            .mapNotNull(File::tryLoadPropertiesAsMap)
+            .mapNotNull(environment::propertiesFile)
             // Properties closer to the current project take precedence
             .forEach(properties::putAllAbsent)
 
         properties
     }
 
-    override fun obtain(): Map<String, String> {
-        val prefix = parameters.prefix.orNull
-
-        return if (prefix == null) {
-            properties
-        } else {
-            properties.filterKeys { it.startsWith(prefix) }
-                .mapKeys { (key, _) -> key.removePrefix(prefix) }
-        }
-    }
-
-    interface Parameters : ValueSourceParameters {
-        val prefix: Property<String>
-        val projectDirectory: Property<File>
-        val rootDirectory: Property<File>
-    }
-}
-
-@Suppress("UnstableApiUsage")
-internal fun ProviderFactory.projectGradleProperties(projectLayout: ProjectLayout, prefix: String): Provider<Map<String, String>> {
-    return of(ProjectGradleProperties::class) {
-        parameters {
-            this.prefix.set(prefix)
-            projectDirectory.set(projectLayout.projectDirectory.asFile)
-            rootDirectory.set(projectLayout.settingsDirectory.asFile)
-        }
+    fun byNamePrefix(prefix: String): Map<String, String> {
+        return properties.filterKeys { it.startsWith(prefix) }
+            .mapKeys { (key, _) -> key.removePrefix(prefix) }
     }
 }
 
 //region Utils
-internal fun File.tryLoadPropertiesAsMap(): Map<String, String>? {
-    if (!exists()) return null
-    @Suppress("UNCHECKED_CAST")
-    return loadProperties().toMap() as Map<String, String>
-}
-
-internal fun File.loadProperties(): Properties {
-    return bufferedReader().use {
-        Properties().apply { load(it) }
-    }
-}
-
 private fun File.walkUpToRoot(rootDir: File): Sequence<File> = sequence {
     var current = absoluteFile
     while(true) {

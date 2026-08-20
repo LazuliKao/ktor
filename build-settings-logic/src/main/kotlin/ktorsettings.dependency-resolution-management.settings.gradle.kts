@@ -1,14 +1,13 @@
 /*
- * Copyright 2014-2026 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
+ * Copyright 2014-2024 JetBrains s.r.o and contributors. Use of this source code is governed by the Apache 2.0 license.
  */
 
 @file:Suppress("UnstableApiUsage")
 
 pluginManagement {
     repositories {
-        configureRepositories {
-            gradlePluginPortal()
-        }
+        gradlePluginPortal()
+        configureRepositories()
     }
 }
 
@@ -27,29 +26,26 @@ dependencyResolutionManagement {
         }
 
         create("kotlinWrappers") {
-            from("org.jetbrains.kotlin-wrappers:kotlin-wrappers-catalog:2026.1.9")
+            from("org.jetbrains.kotlin-wrappers:kotlin-wrappers-catalog:2025.7.10")
         }
     }
 }
 
-private fun RepositoryHandler.configureRepositories(configure: RepositoryHandler.() -> Unit = {}) {
-    // Google repository should go first as it has a content filter that handles all Android dependencies
-    // before trying to resolve them via other repositories
+private fun RepositoryHandler.configureRepositories() {
+    mavenLocal()
+    maven("https://mirrors.tencent.com/nexus/repository/maven-tencent/")
+    maven("https://mirrors.tencent.com/nexus/repository/maven-public/")
     google {
         content {
             includeGroupAndSubgroups("androidx")
             includeGroupAndSubgroups("com.google")
             includeGroupAndSubgroups("com.android")
-            excludeGroup("com.google.code.gson")
         }
     }
-    configure()
     mavenCentral()
-    mavenLocal()
-
     exclusiveContent {
         forRepository {
-            maven("https://redirector.kotlinlang.org/maven/ktor-eap") { name = "KtorEAP" }
+            maven("https://maven.pkg.jetbrains.space/public/p/ktor/eap") { name = "KtorEAP" }
         }
         filter { includeVersionByRegex("io.ktor", ".+", ".+-eap-\\d+") }
     }

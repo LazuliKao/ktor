@@ -4,7 +4,6 @@
 
 package ktorbuild.vcpkg
 
-import ktorbuild.internal.gradle.loadProperties
 import ktorbuild.internal.withLimitedParallelism
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.Directory
@@ -169,3 +168,7 @@ private fun ExecOperations.which(command: String): String? {
 
     return if (result.exitValue == 0) whichCommandOutputStream.toString().trim() else null
 }
+
+private fun File.loadProperties(): java.util.Properties =
+    bufferedReader().use { java.util.Properties().apply { load(it) } }
+

@@ -17,7 +17,12 @@ kotlin {
             api(libs.kotlinx.io.core)
         }
         commonTest.dependencies {
-            implementation(projects.ktorTestBase)
+            api(projects.ktorTestDispatcher)
+        }
+
+        // OHOS 复用 Linux 的 Charset/Encoding 实现 (iconv)
+        findByName("ohosArm64Main")?.apply {
+            kotlin.srcDirs("linux/src")
         }
     }
 }

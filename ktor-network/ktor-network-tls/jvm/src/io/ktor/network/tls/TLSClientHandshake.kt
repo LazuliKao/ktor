@@ -112,7 +112,7 @@ internal class TLSClientHandshake(
     var useCipher = false
 
     @OptIn(ObsoleteCoroutinesApi::class)
-    val output: SendChannel<TLSRecord> = actor(CoroutineName("cio-tls-encoder")) {
+    val output: SendChannel<TLSRecord> = actor<TLSRecord>(CoroutineName("cio-tls-encoder")) {
         for (rawRecord in channel) {
             try {
                 val record = if (useCipher) cipher.encrypt(rawRecord) else rawRecord
