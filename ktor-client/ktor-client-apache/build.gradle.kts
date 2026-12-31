@@ -6,7 +6,6 @@ description = "Apache backend for ktor http client"
 
 plugins {
     id("ktorbuild.project.library")
-    id("test-server")
 }
 
 kotlin {

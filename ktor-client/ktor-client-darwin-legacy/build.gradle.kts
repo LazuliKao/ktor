@@ -4,7 +4,6 @@
 
 plugins {
     id("ktorbuild.project.library")
-    id("test-server")
 }
 
 kotlin {

@@ -7,7 +7,6 @@ description = "Ktor client JSON support"
 plugins {
     id("ktorbuild.project.client-plugin")
     id("kotlinx-serialization")
-    id("test-server")
 }
 
 kotlin {

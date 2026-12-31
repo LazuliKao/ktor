@@ -6,7 +6,6 @@ import org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest
 
 plugins {
     id("ktorbuild.project.library")
-    id("test-server")
 }
 
 kotlin {
